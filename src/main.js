@@ -1,19 +1,21 @@
-const express = require('express');
-const app = express();
-const PORT = 3000;
+const readline = require (`readline`);
+const  rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout,
+});
 
-/// Programa inicial, do projeto BFD.
+function pergunta(questao){
+    return new Promise ((resolver) => {
+        rl.question(questao,(resposta) =>{
+            resolver(resposta)
+        })
+    })
+}
 
-app.get('/', (req, res) => {
-    console.log("Requisição realizada");
-    res.send("Hello World! Estou no GET");
-})
-
-app.post('/', (req, res) => {
-    console.log("Requisição realizada / Entrei no POST");
-    res.send("Hello World! Estou no POST");
-})
-
-app.listen(PORT, () => {
-    console.log(`Olá, mundo! App online na porta: ${PORT}`);
-})
+async function perguntarNome() {
+    const primeiroNome = await pergunta (`Qual seu nome? `);
+    const segundoNome = await pergunta (`Qual seu ultimo nome? `);
+    console.log(`Bem vindo, ${primeiroNome} ${segundoNome}!`);
+    rl.close()
+};
+perguntarNome()
